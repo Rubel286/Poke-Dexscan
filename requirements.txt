@@ -1,0 +1,9 @@
+numpy
+pandas
+tensorflow
+Pillow
+scikit-learn
+flask
+pillow-avif-plugin
+wand
+rembg

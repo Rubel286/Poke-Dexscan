@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Pokédex - Scan</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-button">Scan</a>
+        <a href="/list" class="nav-button">List</a>
+    </nav>
+    <div class="pokedex">
+        <div class="hinge"></div>
+        <div class="screen">
+            <h1>Modern Pokédex Ϟ</h1>
+            <p>Scan a Pokémon to identify it!</p>
+            <div id="upload-area" class="upload-area">
+                <p>Drag & Drop an image or <span id="upload-trigger">click to upload</span></p>
+                <input type="file" id="file" name="file" accept="image/*" style="display: none;">
+                <div id="preview"></div>
+                <button id="scan-button" disabled>Scan</button>
+                <div id="upload-feedback"></div>
+            </div>
+            <div id="result"></div>
+        </div>
+        <div class="controls">
+            <div class="circle-button blue"></div>
+            <div class="circle-button green"></div>
+            <div class="circle-button yellow"></div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

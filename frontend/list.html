@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Pokédex - List</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <a href="/" class="nav-button">Scan</a>
+        <a href="/list" class="nav-button">List</a>
+        <a href="/about" class="nav-button">About</a>
+    </nav>
+    <div class="pokedex">
+        <div class="hinge"></div>
+        <div class="screen">
+            <h1>Pokémon List</h1>
+            <p>Browse all known Pokémon</p>
+            <div id="pokemon-grid"></div>
+        </div>
+        <div class="controls">
+            <div class="circle-button blue"></div>
+            <div class="circle-button green"></div>
+            <div class="circle-button yellow"></div>
+        </div>
+    </div>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="modal-content-details"></div>
+        </div>
+    </div>
+    <script src="/static/script_list.js"></script>
+</body>
+</html>
