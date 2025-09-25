@@ -1,63 +1,56 @@
-Modern Pokédex - A Pokémon Image Classifier
-This project is an interactive web application that uses a custom-built Support Vector Machine (SVM) to identify Pokémon from an uploaded image. It's a modern take on the classic Pokédex, providing details about the identified Pokémon.
+# Poke Dexscan - College Project
 
-Features
-Image Classification: Identifies Bulbasaur, Charmander, and Pikachu using a machine learning model.
+Poke Dexscan is a modern Pokédex web application built with Flask and powered by a TensorFlow machine learning model. Upload Pokémon images to identify them using a trained CNN, and explore details like types, locations, and evolutions through an interactive scan interface and Pokémon list. Features a sleek red/blue aesthetic with pixel font and drag-and-drop upload.
 
-Interactive UI: A user-friendly web interface built with Streamlit.
+## Features
+- **Image Upload & Classification**: Drag-and-drop Pokémon images with live preview; identifies using a TensorFlow CNN model.
+- **Interactive UI**: Flask backend with HTML/CSS/JS frontend; responsive design with Pokéball loading animation.
+- **Pokémon List**: Grid view of all Pokémon with modal details (description, type, location, evolutions).
+- **Professional Design**: Red Pokédex frame, blue screen, pixel font ('Press Start 2P'), and hover effects.
+- **Robust Processing**: Supports any image format (PNG, JPG, AVIF) with background removal via rembg for accurate predictions.
 
-Dynamic Pokédex: Displays the Pokémon's image, description, type, location, and evolutions upon identification.
-
-Clean Project Structure: Code is organized into separate files for data, model training, and the web application.
-
-How to Set Up and Run
-Follow these steps to get the project running on your local machine.
-
-1. Prerequisites
-Python 3.8+
-
-pip (Python package installer)
-
-2. Setup Your Project
-Clone or Download: Get the project files onto your local machine.
-
-Create Dataset Folder: Inside the main project directory, create a folder named dataset.
-
-Add Your Data:
-
-Place your folder of Pokémon images inside dataset and name it Images.
-
-Place your train.csv file directly inside the dataset folder.
-
-Your folder structure should look like this:
-
-your-project-folder/
-├── dataset/
-│   ├── Images/
-│   │   ├── 1.jpg
-│   │   ├── 2.jpg
-│   │   └── ...
-│   └── train.csv
-├── app.py
-├── pokedex_data.py
-├── train_model.py
-├── requirements.txt
+## Project Structure
+```plaintext
+Poke Dexscan/
+├── app.py                  # Flask backend with routes and model loading
+├── pokedex_data.py         # Pokémon data (descriptions, types, etc.)
+├── train_cnn_model.py      # Training script for CNN model
+├── requirements.txt        # Dependencies
+├── pokemon_cnn_model.h5    # Trained TensorFlow model (add manually)
+├── pokemon_classes.npy     # Model class names (add manually)
+├── frontend/               # Static frontend files
+│   ├── index.html          # Home page (scan interface)
+│   ├── list.html           # Pokémon list page
+│   ├── styles.css          # Global styling with Pokédex theme
+│   ├── script.js           # JS for upload and scan
+│   ├── script_list.js      # JS for list and modal
+│   └── assets/
+│       └── pokeball.png    # Loading animation
 └── README.md
+```
+## Setup and Run
 
-Install Dependencies: Open your terminal in the project directory and run:
+1. Clone the Repository  
+   git clone https://github.com/rubel286/Poke-Dexscan.git  
+   cd Poke-Dexscan  
 
-pip install -r requirements.txt
+2. Install Dependencies  
+   pip install -r requirements.txt  
 
-3. Train the Model
-Before running the app for the first time, you need to train the SVM model. Run the training script from your terminal:
+3. Add Model Files  
+   Train `pokemon_cnn_model.h5` and `pokemon_classes.npy` using `train_cnn_model.py`.  
+   Place them in the root directory.  
 
-python train_model.py
+4. Run the Application  
+   python app.py  
 
-This will create a pokemon_classifier.pkl file in your project directory. You only need to do this once.
+Access at: **http://127.0.0.1:5000**
 
-4. Run the Web App
-Once the model is trained, you can start the Pokédex application:
+- **Home**: Upload/scan images  
+- **/list**: Browse Pokémon  
 
-streamlit run app.py
+## Usage
 
-Your web browser will automatically open with the application running. Now you can upload images and see the Pokédex in action!
+- **Scan**: Drag an image or click to upload; view prediction with confidence score.  
+- **List**: Click a Pokémon card for modal details.  
+- **Supported Formats**: PNG, JPG, AVIF (via wand/rembg).  
