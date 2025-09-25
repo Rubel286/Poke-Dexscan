@@ -16,8 +16,8 @@ Poke Dexscan/
 ├── pokedex_data.py         # Pokémon data (descriptions, types, etc.)
 ├── train_cnn_model.py      # Training script for CNN model
 ├── requirements.txt        # Dependencies
-├── pokemon_cnn_model.h5    # Trained TensorFlow model (add manually)
-├── pokemon_classes.npy     # Model class names (add manually)
+├── pokemon_cnn_model.h5    # Trained TensorFlow model
+├── pokemon_classes.npy     # Model class names
 ├── frontend/               # Static frontend files
 │   ├── index.html          # Home page (scan interface)
 │   ├── list.html           # Pokémon list page
